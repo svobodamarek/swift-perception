@@ -1,4 +1,4 @@
-#if canImport(SwiftUI)
+#if !os(Android) && canImport(SwiftUI)
   import SwiftUI
 
   extension Environment {
