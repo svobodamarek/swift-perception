@@ -27,6 +27,8 @@ let package = Package(
     .package(url: "https://github.com/swiftlang/swift-syntax", "509.0.0"..<"603.0.0"),
     // swift-jni provides CJNI module needed for Android native builds
     .package(url: "https://source.skip.tools/swift-jni.git", from: "0.3.1"),
+    // swift-android-native provides AndroidNDK module
+    .package(url: "https://source.skip.tools/swift-android-native.git", from: "1.4.3"),
   ],
   targets: [
     .target(
@@ -41,6 +43,7 @@ let package = Package(
       dependencies: [
         .product(name: "IssueReporting", package: "xctest-dynamic-overlay"),
         .product(name: "SwiftJNI", package: "swift-jni", condition: .when(platforms: [.android])),
+        .product(name: "AndroidNative", package: "swift-android-native", condition: .when(platforms: [.android])),
       ]
     ),
     .macro(
