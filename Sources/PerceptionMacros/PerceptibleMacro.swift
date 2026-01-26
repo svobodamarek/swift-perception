@@ -385,12 +385,12 @@ extension PerceptibleMacro: ExtensionMacro {
     #if compiler(>=6.2)
     let decl: DeclSyntax = """
         extension \(raw: type.trimmedDescription): nonisolated \(raw: qualifiedConformanceName), \
-        nonisolated Observation.Observable {}
+        nonisolated \(raw: moduleName).Observable {}
         """
     #else
     let decl: DeclSyntax = """
         extension \(raw: type.trimmedDescription): \(raw: qualifiedConformanceName), \
-        Observation.Observable {}
+        \(raw: moduleName).Observable {}
         """
     #endif
     let ext = decl.cast(ExtensionDeclSyntax.self)
