@@ -301,6 +301,7 @@ extension PerceptionRegistrar: Hashable {
 
     @usableFromInline
     func isSwiftUI() -> Bool {
+      #if canImport(MachO)
       // NB: Unrelated stacks could potentially collide, but we want to keep debug builds lean, so
       //     we can afford the rare false positive/negative.
       let addresses = Thread.callStackReturnAddresses
@@ -317,9 +318,13 @@ extension PerceptionRegistrar: Hashable {
         perceptionChecks[location] = result
         return result
       }
+      #else
+      return false
+      #endif
     }
   }
 
+  #if canImport(MachO)
   private let attributeGraphAddresses: RangeSet = {
     var addresses = RangeSet()
     let imageCount = _dyld_image_count()
@@ -355,6 +360,9 @@ extension PerceptionRegistrar: Hashable {
     }
     return addresses
   }()
+  #else
+  private let attributeGraphAddresses: RangeSet = .init()
+  #endif
 
   //===--- RangeSet.swift ---------------------------------------*- swift -*-===//
   //
