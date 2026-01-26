@@ -1,4 +1,4 @@
-#if !os(Android) && canImport(SwiftUI)
+#if canImport(SwiftUI)
   import SwiftUI
 
   /// A view that perceives changes to perceptible models.

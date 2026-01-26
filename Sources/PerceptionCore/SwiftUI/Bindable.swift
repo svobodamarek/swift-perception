@@ -1,4 +1,4 @@
-#if !os(Android) && canImport(SwiftUI)
+#if canImport(SwiftUI)
   import SwiftUI
 
   /// A property wrapper type that supports creating bindings to the mutable properties of
