@@ -124,13 +124,15 @@
     }
   }
 
-  @available(iOS 15, macOS 12, tvOS 15, watchOS 8, *)
-  extension WithPerceptionTracking: AccessibilityRotorContent
-  where Content: AccessibilityRotorContent {
-    public init(@AccessibilityRotorContentBuilder content: @escaping () -> Content) {
-      self.init(content: content())
+  #if !os(Android)
+    @available(iOS 15, macOS 12, tvOS 15, watchOS 8, *)
+    extension WithPerceptionTracking: AccessibilityRotorContent
+    where Content: AccessibilityRotorContent {
+      public init(@AccessibilityRotorContentBuilder content: @escaping () -> Content) {
+        self.init(content: content())
+      }
     }
-  }
+  #endif
 
   @available(iOS 14, macOS 11, *)
   @available(tvOS, unavailable)
@@ -146,12 +148,14 @@
   where Content: CustomizableToolbarContent {
   }
 
-  @available(iOS 14, macOS 11, tvOS 14, watchOS 7, *)
-  extension WithPerceptionTracking: Scene where Content: Scene {
-    public init(@SceneBuilder content: @escaping () -> Content) {
-      self.init(content: content())
+  #if !os(Android)
+    @available(iOS 14, macOS 11, tvOS 14, watchOS 7, *)
+    extension WithPerceptionTracking: Scene where Content: Scene {
+      public init(@SceneBuilder content: @escaping () -> Content) {
+        self.init(content: content())
+      }
     }
-  }
+  #endif
 
   #if !os(Android)
   #if !os(Android)

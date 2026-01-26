@@ -1,39 +1,40 @@
 #if canImport(SwiftUI)
   import SwiftUI
 
-  /// A property wrapper type that supports creating bindings to the mutable properties of
-  /// perceptible objects.
-  ///
-  /// > Important: This is a back-port of SwiftUI's `Bindable` property wrapper.
-  @available(
-    iOS,
-    introduced: 13,
-    obsoleted: 17,
-    message: "Use @Bindable without the 'Perception.' prefix."
-  )
-  @available(
-    macOS,
-    introduced: 10.15,
-    obsoleted: 14,
-    message: "Use @Bindable without the 'Perception.' prefix."
-  )
-  @available(
-    tvOS,
-    introduced: 13,
-    obsoleted: 17,
-    message: "Use @Bindable without the 'Perception.' prefix."
-  )
-  @available(
-    watchOS,
-    introduced: 6,
-    obsoleted: 10,
-    message: "Use @Bindable without the 'Perception.' prefix."
-  )
-  @available(visionOS, unavailable)
-  @dynamicMemberLookup
-  @propertyWrapper
-  public struct Bindable<Value> {
-    @ObservedObject fileprivate var observer: Observer<Value>
+  #if !os(Android)
+    /// A property wrapper type that supports creating bindings to the mutable properties of
+    /// perceptible objects.
+    ///
+    /// > Important: This is a back-port of SwiftUI's `Bindable` property wrapper.
+    @available(
+      iOS,
+      introduced: 13,
+      obsoleted: 17,
+      message: "Use @Bindable without the 'Perception.' prefix."
+    )
+    @available(
+      macOS,
+      introduced: 10.15,
+      obsoleted: 14,
+      message: "Use @Bindable without the 'Perception.' prefix."
+    )
+    @available(
+      tvOS,
+      introduced: 13,
+      obsoleted: 17,
+      message: "Use @Bindable without the 'Perception.' prefix."
+    )
+    @available(
+      watchOS,
+      introduced: 6,
+      obsoleted: 10,
+      message: "Use @Bindable without the 'Perception.' prefix."
+    )
+    @available(visionOS, unavailable)
+    @dynamicMemberLookup
+    @propertyWrapper
+    public struct Bindable<Value> {
+      @ObservedObject fileprivate var observer: Observer<Value>
 
     /// The wrapped object.
     public var wrappedValue: Value {
@@ -81,46 +82,47 @@
     }
   }
 
-  @available(visionOS, unavailable)
-  extension Bindable: Identifiable where Value: Identifiable {
-    public var id: Value.ID {
-      wrappedValue.id
+    @available(visionOS, unavailable)
+    extension Bindable: Identifiable where Value: Identifiable {
+      public var id: Value.ID {
+        wrappedValue.id
+      }
     }
-  }
 
-  @available(visionOS, unavailable)
-  extension Bindable: Sendable where Value: Sendable {}
+    @available(visionOS, unavailable)
+    extension Bindable: Sendable where Value: Sendable {}
 
-  private final class Observer<Object>: ObservableObject {
-    var object: Object
-    init(_ object: Object) {
-      self.object = object
+    private final class Observer<Object>: ObservableObject {
+      var object: Object
+      init(_ object: Object) {
+        self.object = object
+      }
     }
-  }
 
-  extension Observer: Equatable where Object: AnyObject {
-    static func == (lhs: Observer, rhs: Observer) -> Bool {
-      lhs.object === rhs.object
+    extension Observer: Equatable where Object: AnyObject {
+      static func == (lhs: Observer, rhs: Observer) -> Bool {
+        lhs.object === rhs.object
+      }
     }
-  }
 
-  #if DEBUG
-    extension Perceptible {
-      fileprivate subscript<Member>(
-        isPerceptionTracking isPerceptionTracking: Bool,
-        keyPath keyPath: ReferenceWritableKeyPath<Self, Member>
-      ) -> Member {
-        get {
-          _PerceptionLocals.$isInPerceptionTracking.withValue(isPerceptionTracking) {
-            self[keyPath: keyPath]
+    #if DEBUG
+      extension Perceptible {
+        fileprivate subscript<Member>(
+          isPerceptionTracking isPerceptionTracking: Bool,
+          keyPath keyPath: ReferenceWritableKeyPath<Self, Member>
+        ) -> Member {
+          get {
+            _PerceptionLocals.$isInPerceptionTracking.withValue(isPerceptionTracking) {
+              self[keyPath: keyPath]
+            }
           }
-        }
-        set {
-          _PerceptionLocals.$isInPerceptionTracking.withValue(isPerceptionTracking) {
-            self[keyPath: keyPath] = newValue
+          set {
+            _PerceptionLocals.$isInPerceptionTracking.withValue(isPerceptionTracking) {
+              self[keyPath: keyPath] = newValue
+            }
           }
         }
       }
-    }
+    #endif
   #endif
 #endif
