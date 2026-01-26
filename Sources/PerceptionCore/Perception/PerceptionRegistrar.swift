@@ -4,7 +4,7 @@ import IssueReporting
   import SwiftUI
 #endif
 
-#if DEBUG && canImport(SwiftUI)
+#if DEBUG && canImport(MachO)
   import MachO
 #endif
 
