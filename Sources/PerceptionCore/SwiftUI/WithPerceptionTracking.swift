@@ -153,47 +153,51 @@
     }
   }
 
-  @available(iOS 16, macOS 12, *)
-  @available(tvOS, unavailable)
-  @available(watchOS, unavailable)
-  extension WithPerceptionTracking: TableColumnContent where Content: TableColumnContent {
-    public typealias TableRowValue = Content.TableRowValue
-    public typealias TableColumnSortComparator = Content.TableColumnSortComparator
-    public typealias TableColumnBody = Never
+  #if !os(Android)
+  #if !os(Android)
+    @available(iOS 16, macOS 12, *)
+    @available(tvOS, unavailable)
+    @available(watchOS, unavailable)
+    extension WithPerceptionTracking: TableColumnContent where Content: TableColumnContent {
+      public typealias TableRowValue = Content.TableRowValue
+      public typealias TableColumnSortComparator = Content.TableColumnSortComparator
+      public typealias TableColumnBody = Never
 
-    public init<R, C>(@TableColumnBuilder<R, C> content: @escaping () -> Content)
-    where R == Content.TableRowValue, C == Content.TableColumnSortComparator {
-      self.init(content: content())
+      public init<R, C>(@TableColumnBuilder<R, C> content: @escaping () -> Content)
+      where R == Content.TableRowValue, C == Content.TableColumnSortComparator {
+        self.init(content: content())
+      }
+
+      nonisolated public var tableColumnBody: Never {
+        fatalError()
+      }
+
+      nonisolated public static func _makeContent(
+        content: _GraphValue<WithPerceptionTracking<Content>>,
+        inputs: _TableColumnInputs
+      ) -> _TableColumnOutputs {
+        Content._makeContent(content: content[\.body], inputs: inputs)
+      }
     }
 
-    nonisolated public var tableColumnBody: Never {
-      fatalError()
-    }
+    @available(iOS 16, macOS 12, *)
+    @available(tvOS, unavailable)
+    @available(watchOS, unavailable)
+    extension WithPerceptionTracking: TableRowContent where Content: TableRowContent {
+      public typealias TableRowValue = Content.TableRowValue
+      public typealias TableRowBody = Never
 
-    nonisolated public static func _makeContent(
-      content: _GraphValue<WithPerceptionTracking<Content>>,
-      inputs: _TableColumnInputs
-    ) -> _TableColumnOutputs {
-      Content._makeContent(content: content[\.body], inputs: inputs)
-    }
-  }
+      public init<R>(@TableRowBuilder<R> content: @escaping () -> Content)
+      where R == Content.TableRowValue {
+        self.init(content: content())
+      }
 
-  @available(iOS 16, macOS 12, *)
-  @available(tvOS, unavailable)
-  @available(watchOS, unavailable)
-  extension WithPerceptionTracking: TableRowContent where Content: TableRowContent {
-    public typealias TableRowValue = Content.TableRowValue
-    public typealias TableRowBody = Never
-
-    public init<R>(@TableRowBuilder<R> content: @escaping () -> Content)
-    where R == Content.TableRowValue {
-      self.init(content: content())
+      nonisolated public var tableRowBody: Never {
+        fatalError()
+      }
     }
-
-    nonisolated public var tableRowBody: Never {
-      fatalError()
-    }
-  }
+  #endif
+  #endif
 
   @available(iOS 14, macOS 11, tvOS 14, watchOS 7, *)
   extension WithPerceptionTracking: ToolbarContent where Content: ToolbarContent {
